@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Code Quality Checker 🚀
 
-## Getting Started
+A powerful CLI tool to analyze your project's code quality using **Google Gemini AI**.
+It checks for:
+- 📂 **Folder Structure**: Best practices and organization.
+- ♻️ **DRY Principles**: Code duplication and logic reuse.
+- 🧱 **SOLID Principles**: Adherence to software design principles.
 
-First, run the development server:
+Generates a beautiful **HTML Report** with a quality score (0-100) and actionable suggestions.
+
+## 📦 Installation
+
+You can install this package in your project as a development dependency:
 
 ```bash
-npm run dev
+npm install --save-dev code-quality-checker-deepak
 # or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+yarn add -D code-quality-checker-deepak
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠 Usage
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Get a Gemini API Key
+You need a Google Gemini API Key to use this tool. Get one [here](https://aistudio.google.com/).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. Add to `package.json` Scripts (Recommended)
+Add a script to your `package.json` to run the checker easily:
 
-## Learn More
+```json
+"scripts": {
+  "quality-check": "code-quality-checker --key YOUR_API_KEY"
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+*Note: It is recommended to use an environment variable for the key:*
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```json
+"scripts": {
+  "quality-check": "code-quality-checker --key %GEMINI_API_KEY%"
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. Run Analysis
+Now you can run the analysis with a simple command:
 
-## Deploy on Vercel
+```bash
+npm run quality-check
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 4. CLI Options
+You can also run it directly with `npx`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx code-quality-checker --key <YOUR_KEY> --path ./src
+```
+
+| Option | Alias | Description | Default |
+|--------|-------|-------------|---------|
+| `--key` | `-k` | **Required**: Your Google Gemini API Key. | `process.env.GEMINI_API_KEY` |
+| `--path` | `-p` | Path to the directory to analyze. | Current directory (`.`) |
+| `--help` | `-h` | Show help information. | |
+
+## 📊 Output
+- **Console**: Real-time progress with spinners.
+- **HTML Report**: Generates `code-quality-report.html` in your project root.
+
+---
+Built with ❤️ using TypeScript, Commander, and Google Gemini.
